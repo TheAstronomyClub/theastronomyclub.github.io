@@ -46,6 +46,10 @@ enableRobotsTXT = true
     name = "Equipment"
     url = "/equipment/"
     weight = 6
+  [[menu.main]]
+    name = "Astrophotography"
+    url = "/astrophotography/"
+    weight = 5
   
 
 [taxonomies]
