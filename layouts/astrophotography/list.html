@@ -1,0 +1,259 @@
+{{ define "main" }}
+<section class="page-header">
+  <div class="container">
+    <p class="page-eyebrow"></p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+    <div class="page-divider"></div>
+  </div>
+</section>
+
+<section class="astro-section">
+  <div class="container">
+    {{ with .Content }}<div class="astro-intro">{{ . }}</div>{{ end }}
+
+    {{ with .Params.photos }}
+    <div class="astro-grid">
+      {{ range $i, $p := . }}
+      <article class="astro-item">
+        <button type="button" class="astro-card"
+                data-full="{{ $p.image | relURL }}"
+                data-title="{{ $p.title }}"
+                data-tag="{{ $p.type }}"
+                data-desc="{{ $p.description }}"
+                data-alt="{{ $p.alt | default $p.title }}"
+                aria-haspopup="dialog"
+                aria-label="View details: {{ $p.title }}">
+          <span class="astro-thumb">
+            <img src="{{ $p.thumb | default $p.image | relURL }}" alt="{{ $p.alt | default $p.title }}" loading="lazy">
+          </span>
+          <span class="astro-info">
+            <span class="astro-title">{{ $p.title }}</span>
+            {{ with $p.object }}<span class="astro-sub">{{ . }}</span>{{ end }}
+          </span>
+        </button>
+
+        {{/* Details shown in the popup. Only fields that are filled in appear. */}}
+        {{ $details := slice
+          (dict "label" "Object" "value" $p.object)
+          (dict "label" "Type" "value" $p.type)
+          (dict "label" "Date captured" "value" $p.date)
+          (dict "label" "Location" "value" $p.location)
+          (dict "label" "Photographer" "value" $p.photographer)
+          (dict "label" "Telescope" "value" $p.telescope)
+          (dict "label" "Camera" "value" $p.camera)
+          (dict "label" "Mount" "value" $p.mount)
+          (dict "label" "Filters" "value" $p.filters)
+          (dict "label" "Exposure" "value" $p.exposure)
+          (dict "label" "Processing" "value" $p.processing)
+        }}
+        <dl class="astro-dl" hidden>
+          {{ range $details }}{{ if .value }}
+          <div class="astro-row"><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+          {{ end }}{{ end }}
+        </dl>
+      </article>
+      {{ end }}
+    </div>
+    {{ else }}
+    <p class="astro-empty">Photos are on the way. Check back soon.</p>
+    {{ end }}
+  </div>
+</section>
+
+<dialog id="astro-modal" class="astro-modal" aria-labelledby="astro-m-title">
+  <button type="button" class="astro-close" aria-label="Close">&times;</button>
+  <div class="astro-m-body">
+    <figure class="astro-m-figure">
+      <img id="astro-m-img" src="" alt="">
+    </figure>
+    <div class="astro-m-side">
+      <p class="astro-m-tag" id="astro-m-tag"></p>
+      <h2 class="astro-m-title" id="astro-m-title"></h2>
+      <p class="astro-m-desc" id="astro-m-desc"></p>
+      <dl class="astro-m-details" id="astro-m-details"></dl>
+      <div class="astro-m-nav">
+        <button type="button" class="astro-prev">Previous</button>
+        <span class="astro-count" id="astro-m-count"></span>
+        <button type="button" class="astro-next">Next</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .astro-section { padding: 2rem 0 4rem; }
+  .astro-intro { max-width: 46rem; margin: 0 0 2rem; line-height: 1.7; }
+  .astro-empty { opacity: .7; }
+
+  .astro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .astro-item { margin: 0; }
+
+  .astro-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: rgba(127, 127, 127, .08);
+    border: 1px solid rgba(127, 127, 127, .28);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .astro-card:hover { transform: translateY(-3px); border-color: var(--accent, #7aa2ff); }
+  .astro-card:focus-visible { outline: 2px solid var(--accent, #7aa2ff); outline-offset: 3px; }
+
+  .astro-thumb { display: block; aspect-ratio: 4 / 3; background: #05070d; overflow: hidden; }
+  .astro-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .astro-card:hover .astro-thumb img { transform: scale(1.04); }
+
+  .astro-info { display: block; padding: .8rem 1rem 1rem; }
+  .astro-title { display: block; font-weight: 600; line-height: 1.3; }
+  .astro-sub { display: block; margin-top: .2rem; font-size: .9rem; opacity: .7; }
+
+  /* Popup */
+  .astro-modal {
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    width: min(1100px, 94vw);
+    max-height: 92vh;
+    overflow: hidden;
+    background: #0b0e16;
+    color: #e8ecf5;
+  }
+  .astro-modal::backdrop { background: rgba(2, 4, 10, .82); }
+  .astro-modal[open] { animation: astro-in .2s ease; }
+  @keyframes astro-in { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+
+  .astro-close {
+    position: absolute; top: .5rem; right: .6rem; z-index: 2;
+    width: 2.4rem; height: 2.4rem;
+    font-size: 1.6rem; line-height: 1;
+    color: #fff; background: rgba(0, 0, 0, .55);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%; cursor: pointer;
+  }
+  .astro-close:hover { background: rgba(0, 0, 0, .85); }
+
+  .astro-m-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); max-height: 92vh; }
+  .astro-m-figure { margin: 0; display: flex; align-items: center; justify-content: center; background: #000; min-height: 280px; }
+  .astro-m-figure img { max-width: 100%; max-height: 92vh; object-fit: contain; display: block; }
+
+  .astro-m-side { padding: 1.6rem 1.5rem 1.2rem; overflow-y: auto; max-height: 92vh; }
+  .astro-m-tag { margin: 0 0 .3rem; font-size: .85rem; color: var(--accent, #7aa2ff); }
+  .astro-m-tag:empty { display: none; }
+  .astro-m-title { margin: 0 2rem .6rem 0; font-size: 1.5rem; line-height: 1.25; color: inherit; }
+  .astro-m-desc { margin: 0 0 1.2rem; line-height: 1.65; opacity: .85; }
+  .astro-m-desc:empty { display: none; }
+
+  .astro-m-details { margin: 0; }
+  .astro-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: .75rem; padding: .55rem 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+  .astro-row dt { opacity: .6; font-size: .9rem; }
+  .astro-row dd { margin: 0; overflow-wrap: anywhere; }
+
+  .astro-m-nav { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .12); }
+  .astro-m-nav button {
+    font: inherit; color: inherit; cursor: pointer;
+    padding: .4rem .9rem; background: transparent;
+    border: 1px solid rgba(255, 255, 255, .3); border-radius: 6px;
+  }
+  .astro-m-nav button:hover { border-color: var(--accent, #7aa2ff); }
+  .astro-count { opacity: .6; font-size: .9rem; }
+  .astro-modal button:focus-visible { outline: 2px solid var(--accent, #7aa2ff); outline-offset: 2px; }
+
+  html.astro-lock { overflow: hidden; }
+
+  @media (max-width: 760px) {
+    .astro-m-body { grid-template-columns: 1fr; overflow-y: auto; }
+    .astro-m-figure { min-height: 0; }
+    .astro-m-figure img { max-height: 55vh; }
+    .astro-m-side { max-height: none; overflow: visible; }
+    .astro-row { grid-template-columns: 7rem 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .astro-card, .astro-thumb img { transition: none; }
+    .astro-modal[open] { animation: none; }
+  }
+</style>
+
+<script>
+(function () {
+  var modal = document.getElementById('astro-modal');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.astro-card'));
+  if (!modal || !cards.length) return;
+
+  var img = document.getElementById('astro-m-img');
+  var tag = document.getElementById('astro-m-tag');
+  var title = document.getElementById('astro-m-title');
+  var desc = document.getElementById('astro-m-desc');
+  var details = document.getElementById('astro-m-details');
+  var count = document.getElementById('astro-m-count');
+  var prev = modal.querySelector('.astro-prev');
+  var next = modal.querySelector('.astro-next');
+  var index = 0;
+  var opener = null;
+
+  function show(i) {
+    index = (i + cards.length) % cards.length;
+    var card = cards[index];
+    img.src = card.getAttribute('data-full');
+    img.alt = card.getAttribute('data-alt') || '';
+    tag.textContent = card.getAttribute('data-tag') || '';
+    title.textContent = card.getAttribute('data-title') || '';
+    desc.textContent = card.getAttribute('data-desc') || '';
+    details.innerHTML = card.parentNode.querySelector('.astro-dl').innerHTML;
+    count.textContent = (index + 1) + ' of ' + cards.length;
+  }
+
+  function openAt(i, trigger) {
+    opener = trigger || null;
+    show(i);
+    if (typeof modal.showModal === 'function') { modal.showModal(); }
+    else { modal.setAttribute('open', ''); }
+    document.documentElement.classList.add('astro-lock');
+  }
+
+  function closeModal() {
+    if (typeof modal.close === 'function') { modal.close(); }
+    else { modal.removeAttribute('open'); }
+  }
+
+  cards.forEach(function (card, i) {
+    card.addEventListener('click', function () { openAt(i, card); });
+  });
+
+  modal.querySelector('.astro-close').addEventListener('click', closeModal);
+  prev.addEventListener('click', function () { show(index - 1); });
+  next.addEventListener('click', function () { show(index + 1); });
+
+  if (cards.length < 2) {
+    prev.style.display = 'none';
+    next.style.display = 'none';
+  }
+
+  // Clicking the dark area outside the popup closes it.
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+  // Esc closes natively; left and right arrows move between photos.
+  document.addEventListener('keydown', function (e) {
+    if (!modal.hasAttribute('open')) return;
+    if (e.key === 'ArrowLeft') { show(index - 1); }
+    if (e.key === 'ArrowRight') { show(index + 1); }
+  });
+
+  modal.addEventListener('close', function () {
+    document.documentElement.classList.remove('astro-lock');
+    img.src = '';
+    if (opener) opener.focus();
+  });
+})();
+</script>
+{{ end }}
