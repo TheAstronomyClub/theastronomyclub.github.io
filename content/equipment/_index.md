@@ -5,7 +5,7 @@ draft: false
 categories_list:
   - title: "Telescopes"
     items:
-      - name: "Celestron NexStar Schmidt-Cassegrain"
+      - name: "2*Celestron NexStar Schmidt-Cassegrain"
         image: "/images/equipment/Celestron-Schmidt-Cassegrain-telescope-SC-127-1250-NexStar-5-SE-GoTo.jpg"
         note: "GoTo computerised mount"
       - name: "Skywatcher GoTo Dobsonian 10-inch"
@@ -34,18 +34,23 @@ categories_list:
   - title: "Cameras"
     items:
       - name: "ZWO ASI662MC camera"
-        link: "https://www.tejraj.com/product/zwo-asi662mc-camera"
         note: "Astrophotography camera"
   - title: "Filters"
     items:
-      - name: "Optolong UHC Filter"
+      - name: "Optolong UHC Filter 1.25"
         note: "Ultra High Contrast, light pollution reduction"
-      - name: 'Optolong L-Pro Filter 1.25"'
+      - name: "Optolong L-Pro Filter 1.25"
         note: "Deep-sky nebula filter"
+      - name: "Red Light 23A"
+        note: "Planetary filter"
+      - name: "Solar Filter"
+        note: "3 (works with Star Tracker and Astromaster 130)"
   - title: "Accessories"
     items:
       - name: 'GSO focal reducer 1.25"'
       - name: "NEXYZ 3-axis smartphone adapter"
+      - name: " T-Adapter for EOS R mount"
+      - name: "Celestron T-Adapter-SC 93633-A"
 ---
 
 Equipment available with the club for observing and astrophotography.
