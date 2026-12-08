@@ -36,12 +36,7 @@ photos:
     date: "22 October 2023"
     photographer: "Rakesh Sharma"
 
-  - title: "Photo by Rakesh Sharma"
-    # TODO: add a proper title, object, telescope, camera, exposure and description
-    image: "/images/astrophotography/rakesh-sharma-3.jpg"
-    thumb: "/images/astrophotography/rakesh-sharma-3-small.jpg"
-    date: "22 October 2023"
-    photographer: "Rakesh Sharma"
+
 
   - title: "Photo by Ritvik Edoliya"
     # TODO: add a proper title, object, telescope, camera, exposure and description
@@ -57,11 +52,7 @@ photos:
     date: "28 May 2024"
     photographer: "Akshat Bhardwaj"
 
-  - title: "Photo by Dikshit Hira"
-    # TODO: add a proper title, object, telescope, camera, exposure and description
-    image: "/images/astrophotography/dikshit-hira-1.jpg"
-    thumb: "/images/astrophotography/dikshit-hira-1-small.jpg"
-    photographer: "Dikshit Hira"
+
 
   - title: "Photo by Aswin R Nair"
     # TODO: add a proper title, object, telescope, camera, exposure and description
@@ -69,12 +60,7 @@ photos:
     thumb: "/images/astrophotography/aswin-r-nair-1-small.jpg"
     photographer: "Aswin R Nair"
 
-  - title: "Photo by Dikshit Hira"
-    # TODO: add a proper title, object, telescope, camera, exposure and description
-    image: "/images/astrophotography/dikshit-hira-2.jpg"
-    thumb: "/images/astrophotography/dikshit-hira-2-small.jpg"
-    date: "2 June 2023"
-    photographer: "Dikshit Hira"
+
 
   - title: "Photo by Sarthak R. Bondre"
     # TODO: add a proper title, object, telescope, camera, exposure and description
@@ -97,12 +83,7 @@ photos:
     date: "5 May 2024"
     photographer: "Sanchit Das"
 
-  - title: "Photo by Dikshit Hira"
-    # TODO: add a proper title, object, telescope, camera, exposure and description
-    image: "/images/astrophotography/dikshit-hira-3.jpg"
-    thumb: "/images/astrophotography/dikshit-hira-3-small.jpg"
-    date: "8 May 2024"
-    photographer: "Dikshit Hira"
+
 
   - title: "Photo by Sarthak R. Bondre"
     # TODO: add a proper title, object, telescope, camera, exposure and description
@@ -118,12 +99,6 @@ photos:
     date: "1 July 2023"
     photographer: "Sarthak R. Bondre"
 
-  - title: "Photo by Sarthak R. Bondre"
-    # TODO: add a proper title, object, telescope, camera, exposure and description
-    image: "/images/astrophotography/sarthak-r-bondre-4.jpg"
-    thumb: "/images/astrophotography/sarthak-r-bondre-4-small.jpg"
-    date: "9 April 2024"
-    photographer: "Sarthak R. Bondre"
 
   - title: "Photo by Sarthak R. Bondre"
     # TODO: add a proper title, object, telescope, camera, exposure and description
