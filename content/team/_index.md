@@ -3,7 +3,7 @@ title: "Team"
 description: "Active members of the club, feel free to reach out!"
 
 
-roles: ["Active members", "N1Gα", "Horn", "Conveners", "Website Development", "Astrophotography"]
+roles: ["Active members", "N1Gα", "Horn", "Conveners", "Website Development", "Astrophotography","Telescope Committee"]
 
 
 members:
@@ -18,18 +18,18 @@ members:
     role: "Co-Convener"
     batch: "MS25"
     image: "/team/amrit.jpeg"
-    groups: ["Active members", "Horn","Conveners"]
+    groups: ["Active members", "Horn","Conveners", "Telescope Committee"]
 
   - name: "Vishesh"
     role: "Co-Convener"
     batch: "MS25"
     image: "/team/vishesh.jpeg"
-    groups: ["Active members", "N1Gα", "Horn","Conveners"]
+    groups: ["Active members", "N1Gα", "Horn","Conveners", "Telescope Committee"]
 
   - name: "Ujjvall Sharma"
     role: "Ex Convener"
     batch: "MS24"
-    groups: ["Active members", "Conveners", "Horn", "Astrophotography"]
+    groups: ["Active members", "Conveners", "Horn", "Astrophotography", "Telescope Committee"]
     image: "/team/ujjvall.jpeg"
     email: "member@example.com"
     linkedin: "https://linkedin.com/in/example"
@@ -46,7 +46,7 @@ members:
   - name: "Abhinav Pillai"
     role: "Ex Co-convener (2025-26)"
     batch: "MS24"
-    groups: ["Active members", "Conveners"]
+    groups: ["Active members", "Conveners", "Telescope Committee"]
     image: "/team/abhinav.jpg"
     email: "member@example.com"
     instagram: "https://instagram.com/example"
@@ -55,7 +55,7 @@ members:
   - name: "Ritvik Edoliya"
     role: "Ex Convener (2024-25)"
     batch: "MS23"
-    groups: ["Conveners"]
+    groups: ["Conveners", "Telescope Committee"]
     image: "/team/ritvik.JPG"
     email: "ms23179@iisermohali.ac.in"
     instagram: "https://www.instagram.com/ritviks_r50?stkn=d2szMDBtN2Vsa2Vv"
@@ -64,7 +64,7 @@ members:
   - name: "Diljit Singh"
     role: "Ex Co-convener (2024-25)"
     batch: "MS23"
-    groups: ["Active members", "Conveners"]
+    groups: ["Active members", "Conveners", "Telescope Committee"]
     image: "/team/diljit.jpg"
     email: "ms23136@iisermohali.ac.in"
     instagram: "https://www.instagram.com/diljitsingh0507?stkn=ZTJhZWhsaG92eXhi"
@@ -73,20 +73,20 @@ members:
   - name: "Aishmeen Kaur"
     role: "Ex Convener (2024-25)"
     batch: "MS23"
-    groups: ["Conveners"]
+    groups: ["Conveners", "Telescope Committee"]
     image: "/team/aishmeen.jpg"
     email: "ms23136@iisermohali.ac.in"
 
   - name: "Akshat Bhardwaj"
     role: "Ex Co-convener (2024-25)"
     batch: "MS23"
-    groups: ["Conveners"]
+    groups: ["Conveners", "Telescope Committee"]
     # image: "/team/akshat.jpg"
 
   - name: "Devansh"
     role: "Astrophotographer"
     batch: "MS23"
-    groups: ["Active members","Astrophotography"]
+    groups: ["Active members","Astrophotography", "Telescope Committee"]
     image: "/team/devansh.jpg"
     email: "ms23153@iisermohali.ac.in"
     linkedin: "https://www.linkedin.com/in/devansh-bangar/"
@@ -94,7 +94,7 @@ members:
   - name: "Soumadip Bhowmick"
     role: "Ex Convener (2023-24)"
     batch: "MS22"
-    groups: ["Conveners","Website Development","Astrophotography"]
+    groups: ["Conveners","Website Development","Astrophotography","Telescope Committee"]
     image: "/team/soumadip.jpg"
     email: "ms22074@iisermohali.ac.in"
     website: "https://soumadipbhowmick.github.io/"
@@ -103,7 +103,7 @@ members:
   - name: "Sanchit Das"
     role: "Telescope Committee"
     batch: "MS22"
-    groups: []
+    groups: ["Telescope Committee"]
     image: "/team/sanchit.jpg"
     email: "sanchit2692004@gmail.com"
     linkedin: "https://www.linkedin.com/in/sanchit-das-aa989327a/"
@@ -111,7 +111,7 @@ members:
   - name: "Harshit Krishna"
     role: "Telescope Committee"
     batch: "MS22"
-    groups: ["Active members"]
+    groups: ["Active members","Telescope Committee"]
     image: "/team/harshit.jpg"
     email: "ms22115@iisermohali.ac.in"
     instagram: "https://www.instagram.com/_.the_celestial_cartographer?utm_source=qr&stkn=MWlwMGNlcWVzdzZkMw=="
@@ -135,7 +135,7 @@ members:
   - name: "Eklavya Rai"
     role: "Active Member"
     batch: "MS25"
-    groups: ["Active members", "Website Development"]
+    groups: ["Active members", "Website Development", "Telescope Committee"]
 
   - name: "Gaureesh Sharma"
     role: "Active Member"
@@ -155,7 +155,7 @@ members:
   - name: "Panshul Gupta"
     role: "Active Member"
     batch: "MS25"
-    groups: ["Active members"]
+    groups: ["Active members", "Telescope Committee"]
 
   - name: "Peehu"
     role: "Active Member"
